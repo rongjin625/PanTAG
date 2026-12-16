@@ -1,8 +1,8 @@
 reference:
-  sample_id: chm13
-  fasta: /share/home/zhanglab/user/jinrong/tandem_analysis/raw_data/fasta/chm13.fa
-  gff: /share/home/zhanglab/user/jinrong/tandem_analysis/raw_data/gff/chm13.gff
-samples: /share/home/zhanglab/user/jinrong/tandem_analysis/cluster_after_iteration/Pan_TAG_v0.1/config/samples.tsv
+  sample_id: ""
+  fasta: ""
+  gff: ""
+samples: config/samples.tsv
 results_dir: results
 logs_dir: logs
 work_dir: work

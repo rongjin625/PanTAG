@@ -3,10 +3,11 @@ requires = ["setuptools>=75"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pan-tag"
+name = "pantag"
 version = "0.1.0"
 description = "Identify and reconcile tandemly arrayed gene clusters in pangenomes."
 readme = "README.md"
+license = {file = "LICENSE"}
 requires-python = ">=3.10"
 dependencies = [
   "biopython>=1.85",

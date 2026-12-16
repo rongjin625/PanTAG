@@ -1,4 +1,4 @@
-"""Pan-TAG v0.1.
+"""PanTAG v0.1.
 
 Run inside the Pixi environment:
 pixi run snakemake --snakefile workflow/Snakefile \

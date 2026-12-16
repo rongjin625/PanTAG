@@ -27,7 +27,7 @@ def ensure_parent(path: str | Path) -> Path:
 
 
 def run_command(command: list[str], *, stdout_path: Path | None = None) -> None:
-    print("[Pan-TAG]", " ".join(command), file=sys.stderr)
+    print("[PanTAG]", " ".join(command), file=sys.stderr)
     try:
         if stdout_path is None:
             subprocess.run(command, check=True)
@@ -362,11 +362,11 @@ def command_run(args: argparse.Namespace) -> int:
             retained_rows,
         )
         print(
-            "[Pan-TAG QC] "
+            "[PanTAG QC] "
             + " ".join(f"{key}={value}" for key, value in sorted(qc_statuses.items()))
         )
     print(
-        f"[Pan-TAG] {args.sample_id}: {retained} blastp hit(s), "
+        f"[PanTAG] {args.sample_id}: {retained} blastp hit(s), "
         f"{clusters} local TAG(s)."
     )
     return 0
@@ -403,7 +403,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return command_run(args)
     except (SingleSampleTagError, OSError, ValueError) as exc:
-        print(f"[Pan-TAG ERROR] {exc}", file=sys.stderr)
+        print(f"[PanTAG ERROR] {exc}", file=sys.stderr)
         return 2
 
 

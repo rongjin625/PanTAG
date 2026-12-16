@@ -38,7 +38,7 @@ def ensure_parent(path: str | Path) -> Path:
 
 
 def run_command(command: list[str]) -> None:
-    print("[Pan-TAG]", " ".join(command), file=sys.stderr)
+    print("[PanTAG]", " ".join(command), file=sys.stderr)
     try:
         subprocess.run(command, check=True)
     except FileNotFoundError as exc:
@@ -627,7 +627,7 @@ def command_run(args: argparse.Namespace) -> int:
         public_header.extend(["Pseudos_Annotated", "Pseudos_IDs"])
     write_table(args.output, public_header, retained)
     print(
-        "[Pan-TAG QC] "
+        "[PanTAG QC] "
         + " ".join(
             f"{status}={qc_statuses.get(status, 0)}"
             for status in (
@@ -639,7 +639,7 @@ def command_run(args: argparse.Namespace) -> int:
         )
     )
     print(
-        f"[Pan-TAG] {args.sample_id}: {pseudo_count} nearby pseudogene(s), "
+        f"[PanTAG] {args.sample_id}: {pseudo_count} nearby pseudogene(s), "
         f"{hit_count} filtered hit(s), {len(retained)} valid TAG(s)."
     )
     return 0
@@ -670,7 +670,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return command_run(args)
     except (PseudogeneError, OSError, ValueError, KeyError) as exc:
-        print(f"[Pan-TAG ERROR] {exc}", file=sys.stderr)
+        print(f"[PanTAG ERROR] {exc}", file=sys.stderr)
         return 2
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare Pan-TAG inputs.
+"""Prepare PanTAG inputs.
 
 This module currently provides only two commands:
 
@@ -41,7 +41,7 @@ VERSION = "0.1.0"
 
 
 class PanTagPrepareError(RuntimeError):
-    """A user-facing Pan-TAG input or processing error."""
+    """A user-facing PanTAG input or processing error."""
 
 
 def ensure_parent(path: str | Path) -> Path:
@@ -56,7 +56,7 @@ def ensure_parent(path: str | Path) -> Path:
 # ---------------------------------------------------------------------------
 
 def command_validate_inputs(args: argparse.Namespace) -> int:
-    """Check the basic Pan-TAG configuration and input files."""
+    """Check the basic PanTAG configuration and input files."""
     config_path = Path(args.config)
     samples_path = Path(args.samples)
 
@@ -194,7 +194,7 @@ def command_validate_inputs(args: argparse.Namespace) -> int:
         )
 
     print(
-        f"[Pan-TAG] Input validation passed: {len(samples)} target sample(s)."
+        f"[PanTAG] Input validation passed: {len(samples)} target sample(s)."
     )
     return 0
 
@@ -349,7 +349,7 @@ def command_tag_inputs(args: argparse.Namespace) -> int:
             writer.writerow(["longest_proteins_written", protein_count])
 
     print(
-        f"[Pan-TAG] Prepared TAG inputs for {args.sample_id}: "
+        f"[PanTAG] Prepared TAG inputs for {args.sample_id}: "
         f"{retained} MCScanX gene(s), {protein_count} protein(s)."
     )
     return 0
@@ -362,7 +362,7 @@ def command_tag_inputs(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m pantag.prepare",
-        description="Validate Pan-TAG inputs and prepare MCScanX input files.",
+        description="Validate PanTAG inputs and prepare MCScanX input files.",
     )
     parser.add_argument("--version", action="version", version=VERSION)
 
@@ -401,10 +401,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return int(args.func(args))
     except PanTagPrepareError as exc:
-        print(f"[Pan-TAG ERROR] {exc}", file=sys.stderr)
+        print(f"[PanTAG ERROR] {exc}", file=sys.stderr)
         return 2
     except FileNotFoundError as exc:
-        print(f"[Pan-TAG ERROR] File not found: {exc.filename}", file=sys.stderr)
+        print(f"[PanTAG ERROR] File not found: {exc.filename}", file=sys.stderr)
         return 2
 
 

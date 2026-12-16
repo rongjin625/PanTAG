@@ -267,7 +267,7 @@ def write_tsv(
 
 def command_run(args: argparse.Namespace) -> int:
     require_same_seqid = bool(getattr(args, "require_same_seqid", False))
-    print(f"[Pan-TAG] require_same_seqid={str(require_same_seqid).lower()}")
+    print(f"[PanTAG] require_same_seqid={str(require_same_seqid).lower()}")
     paths_by_sample: dict[str, str] = {}
     for path in args.local_tags:
         sample = sample_from_path(path)
@@ -465,7 +465,7 @@ def command_run(args: argparse.Namespace) -> int:
         ),
     )
     print(
-        f"[Pan-TAG] Merged {total_local_tags} "
+        f"[PanTAG] Merged {total_local_tags} "
         f"local TAG(s) into {len(active)} global TAG(s)."
     )
     return 0
@@ -491,7 +491,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return command_run(args)
     except (MergeError, OSError, ValueError, KeyError) as exc:
-        print(f"[Pan-TAG ERROR] {exc}", file=sys.stderr)
+        print(f"[PanTAG ERROR] {exc}", file=sys.stderr)
         return 2
 
 

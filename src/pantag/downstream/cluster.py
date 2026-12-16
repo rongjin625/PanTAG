@@ -13,6 +13,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+matplotlib.rcParams["pdf.fonttype"] = 42
 from matplotlib.colors import to_hex
 import numpy as np
 from scipy.cluster.hierarchy import fcluster, linkage
@@ -350,6 +351,7 @@ def write_pcoa(
             linewidths=0,
         )
     for axis in axes:
+        axis.set_box_aspect(1)
         axis.set_xlabel(f"PCo1 ({explained[0] * 100:.2f}%)")
         axis.legend(fontsize=7, markerscale=3, loc="best")
     axes[0].set_ylabel(f"PCo2 ({explained[1] * 100:.2f}%)")

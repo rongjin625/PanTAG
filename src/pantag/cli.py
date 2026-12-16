@@ -1,4 +1,4 @@
-"""Configure Pan-TAG and run selected downstream workflows."""
+"""Configure PanTAG and run selected downstream workflows."""
 
 from __future__ import annotations
 
@@ -458,7 +458,7 @@ def run_downstream(args: argparse.Namespace, target: str) -> int:
     project_root = Path(__file__).resolve().parents[2]
     snakefile = project_root / "workflow" / "Snakefile"
     if not snakefile.is_file():
-        raise ConfigureError(f"Pan-TAG Snakefile does not exist: {snakefile}")
+        raise ConfigureError(f"PanTAG Snakefile does not exist: {snakefile}")
     snakemake = shutil.which("snakemake")
     if not snakemake:
         raise ConfigureError("snakemake is not available in the current Pixi environment")
@@ -547,7 +547,7 @@ def main(argv: list[str] | None = None) -> int:
         output = configure(args)
     except (ConfigureError, OSError, yaml.YAMLError, ValueError) as error:
         parser.error(str(error))
-    print(f"[Pan-TAG] Configuration written: {output}")
+    print(f"[PanTAG] Configuration written: {output}")
     return 0
 
 

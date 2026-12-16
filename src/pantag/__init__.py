@@ -1,3 +1,3 @@
-"""Pan-TAG core package."""
+"""PanTAG core package."""
 
 __version__ = "0.1.0"

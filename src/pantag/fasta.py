@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create FASTA indexes required by Pan-TAG random-access stages."""
+"""Create FASTA indexes required by PanTAG random-access stages."""
 
 from __future__ import annotations
 

@@ -1885,7 +1885,7 @@ packages:
   size: 62477
   timestamp: 1745345660407
 - pypi: ./
-  name: pan-tag
+  name: pantag
   version: 0.1.0
   sha256: 76fa385e7f09303861f176003affdb110003e3debce39e032fa42ec95f0c9905
   requires_dist:

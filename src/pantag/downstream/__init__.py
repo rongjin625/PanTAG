@@ -1,1 +1,1 @@
-"""Optional Pan-TAG downstream analyses."""
+"""Optional PanTAG downstream analyses."""

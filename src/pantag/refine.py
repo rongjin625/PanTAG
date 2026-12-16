@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Core single-pass refinement of candidate Pan-TAGs."""
+"""Core single-pass refinement of candidate PanTAGs."""
 
 from __future__ import annotations
 
@@ -423,7 +423,7 @@ def run(args: argparse.Namespace) -> None:
     ]
     fields, order, rows, gene_map, flank_map = read_candidates(args.tags)
     if not order:
-        raise RefineError("No candidate Pan-TAG records found")
+        raise RefineError("No candidate PanTAG records found")
     Path(args.workdir).mkdir(parents=True, exist_ok=True)
     executor = ProcessPoolExecutor if os.name == "posix" else ThreadPoolExecutor
     count_paths, manifest_paths, span_paths = {}, {}, {}

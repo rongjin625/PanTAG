@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Build Pan-TAG's modified MCScanX from the bundled source archive.
+# Build PanTAG's modified MCScanX from the bundled source archive.
 #
 # Usage:
 #   build.sh OUTPUT_BIN BUILD_INFO

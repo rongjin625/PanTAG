@@ -1,4 +1,4 @@
-"""Shared configurable GFF/GTF attribute handling for Pan-TAG."""
+"""Shared configurable GFF/GTF attribute handling for PanTAG."""
 
 from __future__ import annotations
 
