@@ -407,4 +407,4 @@ Pan-TAG v0.1 is under development. Publication and citation details will be adde
 
 ### License
 
-The repository does not yet include a project-level `LICENSE`. The upstream license for the customized MCScanX is provided in `src/pantag/mcscanx/LICENSE`.
+PanTAG is licensed under the [MIT License](LICENSE). Third-party components retain their original licenses.
