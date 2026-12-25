@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=75"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "pantag"
 version = "0.1.0"
 description = "Identify and reconcile tandemly arrayed gene clusters in pangenomes."
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE", "src/pantag/mcscanx/LICENSE"]
 requires-python = ">=3.10"
 dependencies = [
   "biopython>=1.85",
