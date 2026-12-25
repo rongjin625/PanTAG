@@ -407,4 +407,4 @@ Pan-TAG v0.1 is under development. Publication and citation details will be adde
 
 ### License
 
-PanTAG is licensed under the [MIT License](LICENSE). Third-party components retain their original licenses.
+PanTAG is licensed under the [MITNC-1.0 License](LICENSE). Third-party components retain their original licenses.
