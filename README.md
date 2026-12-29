@@ -1,4 +1,4 @@
-<img width="5382" height="6954" alt="Pan_TAG_workflow" src="https://github.com/user-attachments/assets/f5fb76f1-6026-486a-8326-87a31cb17cb8" />
+<img width="2575" height="2932" alt="PanTAG-Fig1" src="https://github.com/user-attachments/assets/33975c6e-d84b-4416-9a8e-5a35395d5954" />
 <a id="installation"></a>
 
 ## Getting Started
