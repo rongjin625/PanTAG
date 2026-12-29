@@ -3,12 +3,12 @@
 
 ## Getting Started
 
-Pan-TAG supports Linux x86-64 and requires Git and [Pixi](https://pixi.sh/). Install on a node with internet access:
+PanTAG supports Linux x86-64 and requires Git and [Pixi](https://pixi.sh/). Install on a node with internet access:
 
 ```bash
 cd /path/to/software
-git clone https://github.com/rongjin625/Pan-TAG.git
-cd Pan-TAG
+git clone https://github.com/rongjin625/PanTAG.git
+cd PanTAG
 ```
 
 Alternatively, download the source archive via the GitHub API:
@@ -17,12 +17,12 @@ Alternatively, download the source archive via the GitHub API:
 cd /path/to/software
 curl -fL --retry 3 \
   -H "Accept: application/vnd.github+json" \
-  -o Pan-TAG.tar.gz \
-  https://api.github.com/repos/rongjin625/Pan-TAG/tarball/main
+  -o PanTAG.tar.gz \
+  https://api.github.com/repos/rongjin625/PanTAG/tarball/main
 
-mkdir Pan-TAG
-tar -xzf Pan-TAG.tar.gz --strip-components=1 -C Pan-TAG
-cd Pan-TAG
+mkdir PanTAG
+tar -xzf PanTAG.tar.gz --strip-components=1 -C PanTAG
+cd PanTAG
 ```
 
 Install dependencies:
@@ -41,7 +41,7 @@ pixi run pantag --version
 
 - [Getting Started](#installation)
 - [Introduction](#introduction)
-- [Pan-TAG Construction](#construction)
+- [PanTAG Construction](#construction)
   - [Core Workflow](#core)
     - [Preparing Inputs](#inputs)
     - [Generating Configuration](#configuration)
@@ -58,13 +58,13 @@ pixi run pantag --version
 
 ## Introduction
 
-Pan-TAG is a Snakemake-based tool for analyzing tandemly arrayed gene (TAG) clusters across a pangenome. Given genome assemblies and annotations from the same species, it identifies TAGs in individual samples, reconciles them across samples using flanking-gene synteny, and rescans each sample to validate clusters and quantify gene copy numbers.
+PanTAG is a Snakemake-based tool for analyzing tandemly arrayed gene (TAG) clusters across a pangenome. Given genome assemblies and annotations from the same species, it identifies TAGs in individual samples, reconciles them across samples using flanking-gene synteny, and rescans each sample to validate clusters and quantify gene copy numbers.
 
-The main outputs are a cross-sample TAG table, `pangenome_TAGs.tsv`, and a copy-number matrix, `refined_TAG_count_matrix.tsv`. Pan-TAG also supports Liftoff annotation transfer, pseudogene recovery, within-cluster sequence extraction and clustering, PCoA, and gene arrangement plots.
+The main outputs are a cross-sample TAG table, `pangenome_TAGs.tsv`, and a copy-number matrix, `refined_TAG_count_matrix.tsv`. PanTAG also supports Liftoff annotation transfer, pseudogene recovery, within-cluster sequence extraction and clustering, PCoA, and gene arrangement plots.
 
 <a id="construction"></a>
 
-## Pan-TAG Construction
+## PanTAG Construction
 
 <a id="core"></a>
 
@@ -81,7 +81,7 @@ Generate per-sample TAGs, a cross-sample TAG table, and a copy-number matrix fro
 Multiple datasets can share the same code and environment, but each dataset should have its own run directory:
 
 ```bash
-CODE_ROOT=/path/to/software/Pan-TAG
+CODE_ROOT=/path/to/software/PanTAG
 RUN_ROOT=/path/to/pantag_runs/my_dataset
 
 mkdir -p "$RUN_ROOT/config"
@@ -129,7 +129,7 @@ Provide a GFF only for the reference sample in the first row. Leave the third co
 | sample01 | `/data/sample01.fa` | Leave empty |
 | sample02 | `/data/sample02.fa` | Leave empty |
 
-Use `annotation.mode: liftoff`. Pan-TAG builds a database from the reference GFF and runs Liftoff for each non-reference sample. The two annotation modes cannot be mixed within a run.
+Use `annotation.mode: liftoff`. PanTAG builds a database from the reference GFF and runs Liftoff for each non-reference sample. The two annotation modes cannot be mixed within a run.
 
 The feature list for Liftoff's `-f` option is read from `$CODE_ROOT/config/liftoff_features.txt`, which currently contains `gene` and `pseudogene`. Modify this project file only if additional top-level feature types need to be transferred.
 
@@ -260,7 +260,7 @@ pixi run --manifest-path "$CODE_ROOT/pixi.toml" pantag extract \
 
 Group genes within each Pan-cluster by sequence similarity and generate PCoA, per-sample structure plots, and collapsed structure plots. No separate plotting command is needed.
 
-Pan-TAG uses the silhouette score (ranging from −1 to 1) to evaluate within-group cohesion and between-group separation of sequence groups within each Pan-cluster. Higher scores generally indicate clearer separation. We use **silhouette score ≥ 0.90** as an empirical reference for well-separated groups, not as a threshold for determining correctness. Lower scores do not necessarily indicate incorrect grouping and should be examined alongside PCoA and gene clustering results.
+PanTAG uses the silhouette score (ranging from −1 to 1) to evaluate within-group cohesion and between-group separation of sequence groups within each Pan-cluster. Higher scores generally indicate clearer separation. We use **silhouette score ≥ 0.90** as an empirical reference for well-separated groups, not as a threshold for determining correctness. Lower scores do not necessarily indicate incorrect grouping and should be examined alongside PCoA and gene clustering results.
 
 ```bash
 pixi run --manifest-path "$CODE_ROOT/pixi.toml" pantag cluster \
@@ -403,7 +403,7 @@ Datasets can share `CODE_ROOT` and the Pixi environment, but must use separate `
 
 ### Citation
 
-Pan-TAG v0.1 is under development. Publication and citation details will be added when available.
+PanTAG v0.1 is under development. Publication and citation details will be added when available.
 
 ### License
 
